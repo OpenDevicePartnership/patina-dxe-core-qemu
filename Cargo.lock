@@ -259,9 +259,9 @@ checksum = "2ee67f1008b1ba2321834326597b8e186293b049a023cdef258527550b9935b4"
 
 [[package]]
 name = "patina"
-version = "24.4.1"
+version = "24.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "694552dd0f267a50a05afca736d94724c6d5c139f7d251960ad296b46231e230"
+checksum = "100cce0ff3adab86dd1682fc5cce0f6f300a2f97c20eb6832c0ad86f65429e59"
 dependencies = [
  "atomic_refcell",
  "compile-time",
@@ -339,9 +339,9 @@ dependencies = [
 
 [[package]]
 name = "patina_ffs"
-version = "24.4.1"
+version = "24.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7d14839be368f8b4b4dd2fc3e5ee2da0fc5826a5f32f56b56e0411f53e64ec41"
+checksum = "800320edbfc3c1c4684418b51f5d3aa15f94ef81fb16f204b662da1513829657"
 dependencies = [
  "log",
  "patina",
@@ -349,9 +349,9 @@ dependencies = [
 
 [[package]]
 name = "patina_ffs_extractors"
-version = "24.4.1"
+version = "24.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ca43683e9c7c1be0ede30c8a3f92516b2c4f0d3aa71c9dbaee040b121b0ec3b1"
+checksum = "cf835ee6b5e29dfac5cf9c277b4f4e14ed7821ca3f3c160c6be73f61f0739cac"
 dependencies = [
  "alloc-no-stdlib",
  "brotli-decompressor",
@@ -388,9 +388,9 @@ dependencies = [
 
 [[package]]
 name = "patina_macro"
-version = "24.4.1"
+version = "24.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "97bb1b53c9d10dc21cf10bdb86275846189bb8b0133f972b164992ac94c3d0cc"
+checksum = "c9ef19a6c0ca13a91181342543b2ae5b542dda127760f7de8468f78748080420"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -400,9 +400,9 @@ dependencies = [
 
 [[package]]
 name = "patina_mm"
-version = "24.4.1"
+version = "24.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fdac2d804aaee1fbf34f4f47062a90f342708031c2f2b4fd108eeedc67932d33"
+checksum = "c5e52034611ae2adedd58cb4b650361a992ce39952243cf14ba14205d26c1128"
 dependencies = [
  "log",
  "patina",
@@ -434,9 +434,9 @@ dependencies = [
 
 [[package]]
 name = "patina_performance"
-version = "24.4.1"
+version = "24.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "449bff7137c65713fb1fc785628ab2aceb75f6965239283dba37d2dd96cf2e08"
+checksum = "39f3fc59b9ba54037ac9a049468e6cac8c4d0314a7fc3943c04f2b46b413a739"
 dependencies = [
  "log",
  "patina",
@@ -460,9 +460,9 @@ dependencies = [
 
 [[package]]
 name = "patina_smbios"
-version = "24.4.1"
+version = "24.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "76f84ae141074a75ebbd1001442dcc11627c3d03c69d4a4aa0622451128ada6a"
+checksum = "2652d36888b0b57cb9add0b2b666313dd7711f01bee3065c57bd1f7af733f48f"
 dependencies = [
  "bitfield-struct",
  "log",
@@ -474,9 +474,9 @@ dependencies = [
 
 [[package]]
 name = "patina_stacktrace"
-version = "24.4.1"
+version = "24.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3abda60472a9c3eba22ecbc3baf6263c61b53feb5036d4198a841c5b6329e33e"
+checksum = "41930f73341e4e6a56209fddca928fcdd03cc581f9a244da301d4ec6023798b3"
 dependencies = [
  "log",
  "patina",
@@ -484,9 +484,9 @@ dependencies = [
 
 [[package]]
 name = "patina_test"
-version = "24.4.1"
+version = "24.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6a44a1fa22bc25bb180ebc1105ee6cb670d4ab3b3fa2cc636d9425f39b779262"
+checksum = "6c35a60414ee69bb78369227b3b54514eb107ee9d50217f1ca8249ab6af309c5"
 dependencies = [
  "linkme",
  "log",
@@ -757,18 +757,18 @@ dependencies = [
 
 [[package]]
 name = "zerocopy"
-version = "0.8.63"
+version = "0.8.66"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e5fe1f8f1b06191a00962174c61aa5005e0bb391a6d80d07e24d115c01a92ed8"
+checksum = "cba8a86aee14fc8cc6c208af60854b3d4ab7185a9a369a12c648faa2716ff42a"
 dependencies = [
  "zerocopy-derive",
 ]
 
 [[package]]
 name = "zerocopy-derive"
-version = "0.8.63"
+version = "0.8.66"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "863ad3ac83293fb4d740aedbfdc9240dd8d1a50c1099acd76ce80ce7c7230c7f"
+checksum = "f89bca3b96ceb3cfcb4572790402f977442270d252b9a8504ebc258760c55f94"
 dependencies = [
  "proc-macro2",
  "quote",
