@@ -40,6 +40,8 @@ words:
   - keccak
   - lzma
   - mdbook
+  - miri
+  - miriflags
   - mmio
   - mmram
   - msuefi
@@ -70,5 +72,6 @@ words:
   - vswhere
   - webpki
   - zbuild
+  - zmiri
   - zsanitizer
   - zunstable
