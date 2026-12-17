@@ -94,6 +94,8 @@ impl ComponentInfo for ArmVirt {
     fn components(mut add: Add<Component>) {
         add.component(AdvancedLoggerComponent::<UartPl011>::new(&LOGGER));
         samples::add_components(&mut add);
+        add.component(patina_usb_hid::UsbHidComponent);
+        add.component(patina_uefi_hid::UefiHidComponent);
         add.component(patina_smbios::component::provider::SmbiosProvider::new(3, 9));
         add.component(patina_smbios::component::protocol_publisher::SmbiosProtocolPublisher::new());
         add.component(armvirt_services::smbios_platform::ArmVirtSmbiosPlatform::new());
