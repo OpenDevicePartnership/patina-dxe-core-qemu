@@ -20,4 +20,3 @@ ignores:
   - "**/.*"
   - "**/.*/**"
   - docs/src/SUMMARY.md
-  - target/**
