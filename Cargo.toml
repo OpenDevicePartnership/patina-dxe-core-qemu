@@ -37,6 +37,8 @@ patina_samples = { version = "24", optional = true }
 patina_smbios = { version = "24" }
 patina_stacktrace = { version = "24" }
 patina_test = { version = "24", features = ["test-runner"] }
+patina_uefi_hid = { version = "0.3.0" }
+patina_usb_hid = { version = "0.2.0" }
 
 # Other dependencies
 log = { version = "^0.4", default-features = false, features = [

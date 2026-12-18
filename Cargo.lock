@@ -210,6 +210,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "hidparser"
+version = "2.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b1c1edadeec8621045f803e2847ad6d666b8a74fb023d2d43e8a4af0247657fe"
+
+[[package]]
 name = "libc"
 version = "0.2.191"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -565,6 +571,29 @@ dependencies = [
 ]
 
 [[package]]
+name = "patina_uefi_hid"
+version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c256cf47d7b6a5fd0cbebb215816f84fafd7ac868dc7d0de1126c904fe10df62"
+dependencies = [
+ "hidparser",
+ "log",
+ "num_enum",
+ "patina",
+ "scroll",
+]
+
+[[package]]
+name = "patina_usb_hid"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5d13bce5569a0f7661344593aa5b969c0ac54515e62555b361b8690b00ec0392"
+dependencies = [
+ "log",
+ "patina",
+]
+
+[[package]]
 name = "plain"
 version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -607,6 +636,8 @@ dependencies = [
  "patina_smbios",
  "patina_stacktrace",
  "patina_test",
+ "patina_uefi_hid",
+ "patina_usb_hid",
  "qemu-exit",
  "x86_64",
  "zerocopy",

@@ -97,6 +97,8 @@ impl ComponentInfo for Q35 {
     fn components(mut add: Add<Component>) {
         add.component(AdvancedLoggerComponent::<Uart16550>::new(&LOGGER));
         samples::add_components(&mut add);
+        add.component(patina_usb_hid::UsbHidComponent);
+        add.component(patina_uefi_hid::UefiHidComponent);
         add.component(q35_services::mm_config_provider::MmConfigurationProvider);
         add.component(q35_services::mm_control::QemuQ35PlatformMmControl::new());
         add.component(patina_mm::component::sw_mmi_manager::SwMmiManager::new());
