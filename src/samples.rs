@@ -25,29 +25,25 @@ pub fn add_configs(_add: &mut Add<Config>) {}
 /// Adds every sample component from the `patina_samples` crate.
 #[cfg(feature = "samples")]
 pub fn add_components(add: &mut Add<Component>) {
-    use patina_samples::{
-        component::{
-            hello_world::{GreetingsEnum, HelloStruct},
-            uefi_services::{
-                component_name_producer::ComponentNameProducerSample,
-                configuration_table::{ConfigurationTableSample, DynamicConfigurationTableSample},
-                driver_binding_producer::DriverBindingProducerSample,
-                driver_connect::DriverConnectSample,
-                driver_supported_efi_version_producer::DriverSupportedEfiVersionProducerSample,
-                end_of_dxe_protocol_consumer::EndOfDxeProtocolConsumerSample,
-                media_watcher::MediaWatcherSample,
-                overview::UefiServicesSample,
-                protocol_consumer::ProtocolConsumerSample,
-                protocol_dependency::{OptionalProtocolDependencySample, ProtocolDependencySample},
-                protocol_publisher::{
-                    ProtocolConsumerSample as PublisherProtocolConsumerSample, ProtocolPublisherSample,
-                },
-                timers::TimerSample,
-                tpl_critical_section::TplCriticalSectionSample,
-            },
+    use patina_samples::component::{
+        hello_world::{GreetingsEnum, HelloStruct},
+        uefi_services::{
+            component_name_producer::ComponentNameProducerSample,
+            configuration_table::{ConfigurationTableSample, DynamicConfigurationTableSample},
+            driver_binding_producer::DriverBindingProducerSample,
+            driver_connect::DriverConnectSample,
+            driver_supported_efi_version_producer::DriverSupportedEfiVersionProducerSample,
+            end_of_dxe_protocol_consumer::EndOfDxeProtocolConsumerSample,
+            media_watcher::MediaWatcherSample,
+            overview::UefiServicesSample,
+            protocol_consumer::ProtocolConsumerSample,
+            protocol_dependency::{OptionalProtocolDependencySample, ProtocolDependencySample},
+            protocol_publisher::{ProtocolConsumerSample as PublisherProtocolConsumerSample, ProtocolPublisherSample},
+            timers::TimerSample,
+            tpl_critical_section::TplCriticalSectionSample,
         },
-        smbios_platform::SmbiosExampleComponent,
     };
+    use patina_smbios::smbios_platform::SmbiosExampleComponent;
 
     add.component(HelloStruct("Patina"));
     add.component(GreetingsEnum::Hello("Patina"));
