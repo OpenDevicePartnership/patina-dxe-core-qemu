@@ -107,7 +107,7 @@ impl ComponentInfo for Q35 {
         add.component(patina_performance::component::protocol::MeasurementProtocolPublisher::new());
         add.component(patina_performance::component::property::PropertyPublisher::new());
         add.component(patina_performance::component::fbpt::FbptPublisher::new());
-        add.component(patina_performance::component::mm_records::MmRecordCollector::new());
+        add.component(patina_mm::component::mm_records::MmRecordCollector::new());
         add.component(patina_smbios::component::provider::SmbiosProvider::new(3, 9));
         add.component(patina_smbios::component::protocol_publisher::SmbiosProtocolPublisher::new());
         add.component(q35_services::smbios_platform::Q35SmbiosPlatform::new());
