@@ -55,7 +55,7 @@ impl ArmVirtSmbiosPlatform {
         // is skipped. QEMU builds the remaining tables (including CPU and memory records) from its command line, so
         // those are preferred and the static records are fallen back to when QEMU does not provide any.
         add_firmware_record(&smbios)?;
-        let imported = fw_cfg_smbios_tables().map_or(0, |blob| import_tables(*smbios, &blob));
+        let imported = fw_cfg_smbios_tables().map_or(0, |blob| import_tables(&*smbios, &blob));
         if imported > 0 {
             log::debug!("Imported {} SMBIOS records from fw_cfg", imported);
         } else {
@@ -68,7 +68,7 @@ impl ArmVirtSmbiosPlatform {
         // that came from fw_cfg or from the static fallback above.
         add_baseboard_record(&smbios);
 
-        publish(*smbios)
+        publish(&*smbios)
     }
 }
 

@@ -16,6 +16,7 @@ use core::ffi::c_char;
 
 use patina::component::service::{Service, uefi_services::protocol::ProtocolServices};
 use patina::guid::BinaryGuid;
+use patina::protocol::ProtocolInterface;
 use patina::standard::efi;
 use patina_smbios::service::{SMBIOS_HANDLE_PI_RESERVED, Smbios, SmbiosHandle, SmbiosTableHeader};
 use patina_test::{patina_test, u_assert, u_assert_eq, u_assert_ne};
@@ -37,7 +38,7 @@ fn q35_smbios_fw_cfg_records_test(smbios: Service<dyn Smbios>) -> patina_test::e
 /// This exercises the EDK2-compatible protocol layer (Add, UpdateString, Remove, GetNext)
 /// which are the FFI functions that C code calls.
 #[patina_test]
-fn q35_smbios_ffi_test(protocols: Service<dyn ProtocolServices>) -> patina_test::error::Result {
+fn q35_smbios_ffi_test(protocols: Service<ProtocolServices>) -> patina_test::error::Result {
     log::debug!("SMBIOS FFI Test - Testing C Protocol FFI Layer");
 
     test_c_protocol_layer(&protocols)?;
@@ -47,24 +48,9 @@ fn q35_smbios_ffi_test(protocols: Service<dyn ProtocolServices>) -> patina_test:
 }
 
 /// Test the C Protocol FFI layer by calling the protocol functions directly
-fn test_c_protocol_layer(protocols: &Service<dyn ProtocolServices>) -> patina_test::error::Result {
+fn test_c_protocol_layer(protocols: &ProtocolServices) -> patina_test::error::Result {
     log::trace!("Testing SMBIOS C Protocol functions...");
 
-    // Define the SMBIOS protocol GUID
-    const SMBIOS_PROTOCOL_GUID: BinaryGuid =
-        BinaryGuid::from_fields(0x03583ff6, 0xcb36, 0x4940, 0x94, 0x7e, &[0xb9, 0xb3, 0x9f, 0x4a, 0xfa, 0xf7]);
-
-    // Locate the SMBIOS protocol
-    let protocol_ptr = protocols
-        .locate_interface(SMBIOS_PROTOCOL_GUID)
-        .map_err(|e| {
-            log::error!("Failed to locate SMBIOS protocol: {:?}", e);
-            "Failed to locate SMBIOS protocol"
-        })?
-        .as_raw();
-
-    // Cast to protocol structure
-    // SAFETY: We know this is the correct protocol structure because we just located it
     #[repr(C)]
     struct SmbiosProtocol {
         add: extern "efiapi" fn(
@@ -87,7 +73,18 @@ fn test_c_protocol_layer(protocols: &Service<dyn ProtocolServices>) -> patina_te
         minor_version: u8,
     }
 
-    let protocol = unsafe { &*(protocol_ptr as *const SmbiosProtocol) };
+    // SAFETY: `SmbiosProtocol` matches the PI Specification `EFI_SMBIOS_PROTOCOL` C layout
+    // installed under `PROTOCOL_GUID`.
+    unsafe impl ProtocolInterface for SmbiosProtocol {
+        const PROTOCOL_GUID: BinaryGuid =
+            BinaryGuid::from_fields(0x03583ff6, 0xcb36, 0x4940, 0x94, 0x7e, &[0xb9, 0xb3, 0x9f, 0x4a, 0xfa, 0xf7]);
+    }
+
+    // Locate the SMBIOS protocol
+    let protocol = protocols.locate_protocol::<SmbiosProtocol>().map_err(|e| {
+        log::error!("Failed to locate SMBIOS protocol: {:?}", e);
+        "Failed to locate SMBIOS protocol"
+    })?;
 
     // Test 1: Add a record using the C protocol Add function
     log::trace!("  Test 1: Protocol Add function...");
