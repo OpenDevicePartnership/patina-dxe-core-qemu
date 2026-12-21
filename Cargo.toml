@@ -1,6 +1,6 @@
 [package]
 name = "qemu_dxe_core"
-version = "5.1.3"
+version = "5.2.0"
 edition = "2024"
 license = "Apache-2.0"
 
@@ -26,19 +26,19 @@ path = "src/lib.rs"
 [dependencies]
 
 # Patina dependencies
-patina = { version = "24" }
-patina_adv_logger = { version = "24" }
-patina_debugger = { version = "24" }
-patina_dxe_core = { version = "24" }
-patina_ffs_extractors = { version = "24" }
-patina_mm = { version = "24" }
-patina_performance = { version = "24" }
-patina_samples = { version = "24", optional = true }
-patina_smbios = { version = "24" }
-patina_stacktrace = { version = "24" }
-patina_test = { version = "24", features = ["test-runner"] }
-patina_uefi_hid = { version = "0.3.0" }
-patina_usb_hid = { version = "0.2.0" }
+patina = { version = "25" }
+patina_adv_logger = { version = "25" }
+patina_debugger = { version = "25" }
+patina_dxe_core = { version = "25" }
+patina_ffs_extractors = { version = "25" }
+patina_mm = { version = "25" }
+patina_performance = { version = "26" }
+patina_samples = { version = "26", optional = true }
+patina_smbios = { version = "25" }
+patina_stacktrace = { version = "25" }
+patina_test = { version = "25", features = ["test-runner"] }
+patina_uefi_hid = { version = "0.4.0" }
+patina_usb_hid = { version = "0.3.0" }
 
 # Other dependencies
 log = { version = "^0.4", default-features = false, features = [
